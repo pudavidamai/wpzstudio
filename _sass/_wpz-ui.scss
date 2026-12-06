@@ -1120,12 +1120,6 @@ footer {
 
 // prefers-reduced-motion: disable everything new
 @media (prefers-reduced-motion: reduce) {
-  .title-char {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    animation: none;
-  }
   .hero-particles { display: none; }
   .hero-sweep { display: none; }
   .home-hero {

@@ -55,3 +55,30 @@ jobs:
         run: bundle exec jekyll build --config _config.yml,tools/_config.strict.yml
         env:
           JEKYLL_ENV: production
+
+      # The browser probe is the only gate that sees what a visitor actually
+      # gets. The front-end used to drop every zero-priced app from the grid
+      # while the catalog still listed it, so the page advertised fewer apps
+      # than existed — a file-level check cannot catch that.
+      - name: Serve the built site
+        run: |
+          cd _site
+          python3 -m http.server 4321 &
+          echo $! > /tmp/server.pid
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:4321/index.html && break
+            sleep 1
+          done
+
+      - name: Verify the rendered page in a real browser
+        run: |
+          google-chrome --headless --disable-gpu --no-sandbox \
+            --remote-debugging-port=9444 \
+            --user-data-dir=/tmp/chrome-probe \
+            "http://127.0.0.1:4321/index.html" &
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:9444/json/list && break
+            sleep 1
+          done
+          CDP_PORT=9444 node tools/scripts/probe-dom.mjs \
+            "http://127.0.0.1:4321/index.html"

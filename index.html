@@ -1023,8 +1023,8 @@ wide: true
     if (!statsEl) return;
     const categorySet = new Set(visibleApps.map((a) => a.category).filter(Boolean));
     statsEl.innerHTML = `
-      <span class="hero-stat-chip"><strong>${visibleApps.length}</strong> ${t("stats.apps")}</span>
-      <span class="hero-stat-chip"><strong>${categorySet.size}</strong> ${t("stats.categories")}</span>
+      <span class="hero-stat-chip"><strong data-count="${visibleApps.length}">0</strong> ${t("stats.apps")}</span>
+      <span class="hero-stat-chip"><strong data-count="${categorySet.size}">0</strong> ${t("stats.categories")}</span>
     `;
   }
 

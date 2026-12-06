@@ -934,3 +934,110 @@ footer {
 
   .theme-toggle { display: none !important; }
 }
+
+// -------------------------------------------------------------------------
+// Motion v2 — animated gradient title, aurora bg, card tilt glow
+// -------------------------------------------------------------------------
+
+// 1. Animated gradient on hero title
+.home-hero h1 {
+  background: linear-gradient(120deg, #ffffff 0%, #bfe3ff 25%, #7fd4ff 50%, #bfe3ff 75%, #ffffff 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: wpz-gradient-shift 8s ease-in-out infinite;
+}
+
+@keyframes wpz-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+// 2. Aurora drifting orbs behind hero
+.hero-aurora {
+  position: absolute;
+  inset: -60%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 55%;
+    height: 55%;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.4;
+  }
+
+  &::before {
+    top: 8%;
+    left: 5%;
+    background: radial-gradient(circle, rgba(28, 140, 245, 0.55), transparent 70%);
+    animation: wpz-aurora-drift-1 18s ease-in-out infinite alternate;
+  }
+
+  &::after {
+    bottom: 5%;
+    right: 8%;
+    background: radial-gradient(circle, rgba(255, 138, 61, 0.4), transparent 70%);
+    animation: wpz-aurora-drift-2 22s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes wpz-aurora-drift-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(30px, 20px) scale(1.15); }
+}
+
+@keyframes wpz-aurora-drift-2 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-25px, -15px) scale(1.1); }
+}
+
+.home-hero > *:not(.hero-aurora) {
+  position: relative;
+  z-index: 1;
+}
+
+// 3. Card tilt glow — JS sets --tilt-glow; CSS renders the edge light
+.app-card {
+  --tilt-glow: 0;
+
+  &.is-visible {
+    transition:
+      transform var(--dur-slow) var(--ease-out),
+      box-shadow var(--dur-slow) var(--ease-out),
+      border-color var(--dur-slow) var(--ease-out);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    pointer-events: none;
+    background: radial-gradient(
+      400px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(28, 140, 245, calc(0.18 * var(--tilt-glow))),
+      transparent 60%
+    );
+    opacity: var(--tilt-glow);
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+}
+
+// prefers-reduced-motion: kill all new motion
+@media (prefers-reduced-motion: reduce) {
+  .home-hero h1 {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--text-inverse);
+    animation: none;
+  }
+  .hero-aurora { display: none; }
+  .app-card::after { display: none; }
+}

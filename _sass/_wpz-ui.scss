@@ -1041,3 +1041,112 @@ footer {
   .hero-aurora { display: none; }
   .app-card::after { display: none; }
 }
+
+// -------------------------------------------------------------------------
+// Motion v3 — title char stagger, particles, light sweep, scroll parallax
+// -------------------------------------------------------------------------
+
+// 1. Title characters rise & blur in one by one (JS splits the h1 text)
+.title-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(26px) scale(0.94);
+  filter: blur(8px);
+  animation: title-char-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes title-char-in {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+// 2. Floating particles — tiny dots drifting upward
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 6px rgba(191, 227, 255, 0.6);
+  animation-name: hero-particle-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes hero-particle-rise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  88% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-340px) translateX(24px);
+    opacity: 0;
+  }
+}
+
+// 3. Light sweep — a soft diagonal band crossing the hero on a loop
+.hero-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.09) 46%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.09) 54%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  animation: hero-sweep-move 7s ease-in-out infinite;
+}
+
+@keyframes hero-sweep-move {
+  0% { background-position: 130% 0; }
+  55% { background-position: -40% 0; }
+  100% { background-position: -40% 0; }
+}
+
+// The hero layers stack below its content.
+.home-hero > *:not(.hero-aurora):not(.hero-particles):not(.hero-sweep) {
+  position: relative;
+  z-index: 1;
+}
+
+// 4. Scroll parallax — hero drifts down & fades as you scroll past
+.home-hero {
+  will-change: transform, opacity;
+}
+
+// prefers-reduced-motion: disable everything new
+@media (prefers-reduced-motion: reduce) {
+  .title-char {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
+  .hero-particles { display: none; }
+  .hero-sweep { display: none; }
+  .home-hero {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

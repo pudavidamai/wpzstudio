@@ -83,12 +83,15 @@ wide: true
   ];
 
   // Earnings ranking (Partner Center Earnings-Summarized, aggregated by product).
-  // Loaded async; sort by sales/txn uses this map keyed by product name.
+  // Loaded async; sort by sales/txn uses this map. Keys are lowercased so
+  // catalog names ("IIS Log Analyzer") match earnings names ("IIS LOG ANALYZER").
   let earningsMap = {};
   fetch("{{ '/tools/earnings-data.json' | relative_url }}")
     .then((r) => (r.ok ? r.json() : {}))
     .then((data) => {
-      earningsMap = data || {};
+      const lower = {};
+      Object.keys(data || {}).forEach((k) => { lower[k.toLowerCase()] = data[k]; });
+      earningsMap = lower;
       // Re-render once earnings land so the default sales sort is correct.
       renderApps();
     })
@@ -1098,8 +1101,8 @@ wide: true
 
     nextList.sort((a, b) => {
       if (sortType === "sales-desc" || sortType === "txn-desc") {
-        const ea = earningsMap[a.name] || { sales_usd: 0, txn: 0 };
-        const eb = earningsMap[b.name] || { sales_usd: 0, txn: 0 };
+        const ea = earningsMap[a.name.toLowerCase()] || { sales_usd: 0, txn: 0 };
+        const eb = earningsMap[b.name.toLowerCase()] || { sales_usd: 0, txn: 0 };
         const va = sortType === "sales-desc" ? ea.sales_usd : ea.txn;
         const vb = sortType === "sales-desc" ? eb.sales_usd : eb.txn;
         if (vb !== va) return vb - va;

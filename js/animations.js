@@ -185,7 +185,6 @@
     animateCounters();
     initTilt();
     initAurora();
-    initGradientTitle();
     initTitleStagger();
     initParticles();
     initLightSweep();

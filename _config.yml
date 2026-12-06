@@ -84,16 +84,22 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
-  - tools
+  - tools/README.md
+  - tools/_config.strict.yml
+  - tools/apps-seed.json
+  - tools/fetch-catalog.mjs
+  - tools/package.json
+  - tools/package-lock.json
+  - tools/translate-i18n.mjs
+  - tools/scripts
   - .github
   - package.json
   - package-lock.json
   - pnpm-lock.yaml
   - pnpm-workspace.yaml
 
-# But publish the earnings ranking data the site fetches at runtime.
-include:
-  - tools/earnings-data.json
+# Publish the earnings ranking data the site fetches at runtime
+# (tools/earnings-data.json is intentionally NOT excluded above).
   # `bundler-cache: true` installs gems into vendor/bundle INSIDE the repo,
   # and Jekyll scans the whole tree as site content. Without this exclusion
   # the build dies on the gem templates:

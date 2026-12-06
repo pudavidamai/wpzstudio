@@ -90,6 +90,10 @@ exclude:
   - package-lock.json
   - pnpm-lock.yaml
   - pnpm-workspace.yaml
+
+# But publish the earnings ranking data the site fetches at runtime.
+include:
+  - tools/earnings-data.json
   # `bundler-cache: true` installs gems into vendor/bundle INSIDE the repo,
   # and Jekyll scans the whole tree as site content. Without this exclusion
   # the build dies on the gem templates:

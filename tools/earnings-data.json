@@ -1,0 +1,138 @@
+{
+ "EVENT LOG ANALYZER": {
+  "sales_usd": 47.91,
+  "txn": 51
+ },
+ "IIS LOG ANALYZER": {
+  "sales_usd": 228.64,
+  "txn": 78
+ },
+ "TYPING ADVENTURE": {
+  "sales_usd": 24.38,
+  "txn": 9
+ },
+ "TERMINALX": {
+  "sales_usd": 48.58,
+  "txn": 15
+ },
+ "FILE ZEN": {
+  "sales_usd": 38.55,
+  "txn": 24
+ },
+ "COLOR LAB": {
+  "sales_usd": 14.4,
+  "txn": 12
+ },
+ "IMAGE UTILITY": {
+  "sales_usd": 5.94,
+  "txn": 4
+ },
+ "DISK SPACE CLEANER PRO": {
+  "sales_usd": 22.59,
+  "txn": 17
+ },
+ "FUN MIND PRO": {
+  "sales_usd": 5.72,
+  "txn": 2
+ },
+ "MDCONVERTOR": {
+  "sales_usd": 108.8,
+  "txn": 47
+ },
+ "RENAME UTILITY": {
+  "sales_usd": 7.47,
+  "txn": 7
+ },
+ "MD EDITOR PRO": {
+  "sales_usd": 20.46,
+  "txn": 10
+ },
+ "FLYRSS": {
+  "sales_usd": 2.24,
+  "txn": 3
+ },
+ "MEDIACONVERTERPRO": {
+  "sales_usd": 5.66,
+  "txn": 3
+ },
+ "NETDETECTORPRO": {
+  "sales_usd": 5.51,
+  "txn": 2
+ },
+ "FIREWALL LOG ANALYZER": {
+  "sales_usd": 8.01,
+  "txn": 4
+ },
+ "TERRAFORM OPS": {
+  "sales_usd": 15.03,
+  "txn": 3
+ },
+ "CHINESELEARNING": {
+  "sales_usd": 5.21,
+  "txn": 2
+ },
+ "LOGDIGGER": {
+  "sales_usd": 2.26,
+  "txn": 1
+ },
+ "GLOBAL MEETING SCHEDULER": {
+  "sales_usd": 4.33,
+  "txn": 2
+ },
+ "RAGTAIL": {
+  "sales_usd": 7.59,
+  "txn": 1
+ },
+ "证件照验证器": {
+  "sales_usd": 1.48,
+  "txn": 1
+ },
+ "SORTEASE": {
+  "sales_usd": 2.52,
+  "txn": 1
+ },
+ "PHONICS MASTER": {
+  "sales_usd": 4.09,
+  "txn": 2
+ },
+ "DESKFRAME": {
+  "sales_usd": 3.66,
+  "txn": 1
+ },
+ "TICK TOCK LEARN": {
+  "sales_usd": 3.24,
+  "txn": 2
+ },
+ "QUICK PASTE PRO": {
+  "sales_usd": 3.66,
+  "txn": 4
+ },
+ "XLSDIFF": {
+  "sales_usd": 2.21,
+  "txn": 1
+ },
+ "KIDSMATHPRO": {
+  "sales_usd": 2.05,
+  "txn": 1
+ },
+ "宝贝识字WPZ": {
+  "sales_usd": 1.99,
+  "txn": 1
+ },
+ "EASYMD": {
+  "sales_usd": 3.27,
+  "txn": 2
+ },
+ "DATAKITPRO": {
+  "sales_usd": 1.23,
+  "txn": 1
+ },
+ "AIRBRIDGE": {
+  "sales_usd": 1.99,
+  "txn": 1
+ },
+ "MDEDITORPRO": {
+  "sales_usd": 1.56,
+  "txn": 1
+ }
+}

@@ -27,6 +27,8 @@ wide: true
 
   <label id="sortByLabel" for="sortBy" data-i18n-home="toolbar.sort">排序</label>
   <select id="sortBy">
+    <option value="sales-desc" data-i18n-home="toolbar.sortSales">销售额 高→低</option>
+    <option value="txn-desc" data-i18n-home="toolbar.sortTxn">交易量 高→低</option>
     <option value="name-asc" data-i18n-home="toolbar.sortAsc">名称 A-Z</option>
     <option value="name-desc" data-i18n-home="toolbar.sortDesc">名称 Z-A</option>
   </select>
@@ -79,6 +81,18 @@ wide: true
       }{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ];
+
+  // Earnings ranking (Partner Center Earnings-Summarized, aggregated by product).
+  // Loaded async; sort by sales/txn uses this map keyed by product name.
+  let earningsMap = {};
+  fetch("{{ '/tools/earnings-data.json' | relative_url }}")
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((data) => {
+      earningsMap = data || {};
+      // Re-render once earnings land so the default sales sort is correct.
+      renderApps();
+    })
+    .catch(() => {});
 
   const categoryFilter = document.getElementById("categoryFilter");
   const keywordFilter = document.getElementById("keywordFilter");
@@ -1083,6 +1097,16 @@ wide: true
     const nextList = [...appList];
 
     nextList.sort((a, b) => {
+      if (sortType === "sales-desc" || sortType === "txn-desc") {
+        const ea = earningsMap[a.name] || { sales_usd: 0, txn: 0 };
+        const eb = earningsMap[b.name] || { sales_usd: 0, txn: 0 };
+        const va = sortType === "sales-desc" ? ea.sales_usd : ea.txn;
+        const vb = sortType === "sales-desc" ? eb.sales_usd : eb.txn;
+        if (vb !== va) return vb - va;
+        // Tie-break: higher sales first, then name
+        return (eb.sales_usd - ea.sales_usd) || a.name.localeCompare(b.name);
+      }
+
       const left = a.name.toLowerCase();
       const right = b.name.toLowerCase();
 
@@ -1184,7 +1208,7 @@ wide: true
   resetFilter.addEventListener("click", () => {
     categoryFilter.value = "all";
     keywordFilter.value = "";
-    sortBy.value = "name-asc";
+    sortBy.value = "sales-desc";
     renderApps();
   });
 

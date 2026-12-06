@@ -1046,23 +1046,6 @@ footer {
 // Motion v3 — title char stagger, particles, light sweep, scroll parallax
 // -------------------------------------------------------------------------
 
-// 1. Title characters rise & blur in one by one (JS splits the h1 text)
-.title-char {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(26px) scale(0.94);
-  filter: blur(8px);
-  animation: title-char-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes title-char-in {
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
 // 2. Floating particles — tiny dots drifting upward
 .hero-particles {
   position: absolute;

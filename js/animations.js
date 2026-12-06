@@ -89,29 +89,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // 4. Title char stagger reveal — each character rises & blurs in on load
-  // -------------------------------------------------------------------------
-  function initTitleStagger() {
-    var title = document.querySelector(".home-hero h1");
-    if (!title) return;
-    var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    var text = title.textContent;
-    title.innerHTML = "";
-    var chars = [];
-    for (var i = 0; i < text.length; i++) {
-      var span = document.createElement("span");
-      span.className = "title-char";
-      span.textContent = text[i] === " " ? "\u00A0" : text[i];
-      span.style.animationDelay = (i * 45) + "ms";
-      title.appendChild(span);
-      chars.push(span);
-    }
-  }
-
-  // -------------------------------------------------------------------------
-  // 5. Floating particles — slow-drifting dots inside the hero
+  // 4. Floating particles — slow-drifting dots inside the hero
   // -------------------------------------------------------------------------
   function initParticles() {
     var hero = document.querySelector(".home-hero");
@@ -185,7 +163,6 @@
     animateCounters();
     initTilt();
     initAurora();
-    initTitleStagger();
     initParticles();
     initLightSweep();
     initScrollParallax();

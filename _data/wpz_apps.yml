@@ -5,7 +5,7 @@
   category: "高效工作"
   price: "¥14.00"
   description: |
-    AirBridge 是一个在同一局域网内实现桌面与手机快速互传的工具。用户打开网页或扫描二维码后即可自动连接，无需配对码，适合日常办公与跨设备协作。
+    AirBridge 是一个在同一局域网内实现桌面与手机快速互传的工具。用户打开网页或扫描二维码后即可自动连接，无需配对码。2.0 版本基于 Rust + Tauri 2 全面重写：启动更快、内存占用更低、安装包仅 2.7 MB，同时完整保留全部功能与六语界面。适合日常办公与跨设备协作。
   descriptionEn: |
     AirBridge is a same-LAN transfer tool for fast sharing between desktop and phone. Open the URL or scan the QR code to auto-connect instantly—no pairing code required.
   publisher: "WPZStudio"
@@ -13,34 +13,30 @@
   publisherWebsiteUri: "https://pudavidamai.github.io/wpzstudio/"
   publisherId: "26137630"
   packageFamilyName: "10278WPZStudio.AirBridge_v810h3yyd8p76"
-  iconUrl: "https://store-images.s-microsoft.com/image/apps.33931.14213993284764627.dd1dd217-da7b-45f7-8714-1911020850f2.4580e4e9-febd-4284-9e1f-ae7f60584a41"
-  bannerUrl: "https://store-images.s-microsoft.com/image/apps.45761.14213993284764627.8029acfd-8f08-49b7-9528-49e86aa4cb7e.8b7d6b76-eb0c-4c82-8e64-927070b5025d"
-  heroUrl: "https://store-images.s-microsoft.com/image/apps.11228.14213993284764627.dd1dd217-da7b-45f7-8714-1911020850f2.1cddee8c-2ac5-4290-9b84-dbc8262f95fe"
+  iconUrl: "https://store-images.s-microsoft.com/image/apps.48780.14213993284764627.dd1dd217-da7b-45f7-8714-1911020850f2.0c2ee24f-26e2-4b3e-928c-843ebf745b1e"
+  bannerUrl: "https://store-images.s-microsoft.com/image/apps.33931.14213993284764627.dd1dd217-da7b-45f7-8714-1911020850f2.4580e4e9-febd-4284-9e1f-ae7f60584a41"
+  heroUrl: "https://store-images.s-microsoft.com/image/apps.31203.14213993284764627.0c57ddd7-3bc4-445e-add8-58e85bb328e2.df5bb435-f9ae-4f89-839b-1b07885d166c"
   images:
     - purpose: "Logo"
-      width: 50
-      height: 50
-      url: "https://store-images.s-microsoft.com/image/apps.26668.14213993284764627.dd1dd217-da7b-45f7-8714-1911020850f2.911d3b94-ee5c-4c46-a825-b4e8b75d89f4"
-    - purpose: "Tile"
       width: 150
       height: 150
       url: "https://store-images.s-microsoft.com/image/apps.39823.14213993284764627.dd1dd217-da7b-45f7-8714-1911020850f2.4c271a1c-f5e9-439f-a8a9-fbf0f9e77c95"
-    - purpose: "Tile"
-      width: 44
-      height: 44
-      url: "https://store-images.s-microsoft.com/image/apps.42488.14213993284764627.dd1dd217-da7b-45f7-8714-1911020850f2.bbfc9656-f972-4eab-812c-e7c52aec3849"
-    - purpose: "Tile"
-      width: 310
-      height: 150
-      url: "https://store-images.s-microsoft.com/image/apps.45761.14213993284764627.8029acfd-8f08-49b7-9528-49e86aa4cb7e.8b7d6b76-eb0c-4c82-8e64-927070b5025d"
-    - purpose: "Screenshot"
-      width: 1036
-      height: 1213
-      url: "https://store-images.s-microsoft.com/image/apps.11228.14213993284764627.dd1dd217-da7b-45f7-8714-1911020850f2.1cddee8c-2ac5-4290-9b84-dbc8262f95fe"
     - purpose: "Logo"
       width: 300
       height: 300
-      url: "https://store-images.s-microsoft.com/image/apps.33931.14213993284764627.dd1dd217-da7b-45f7-8714-1911020850f2.4580e4e9-febd-4284-9e1f-ae7f60584a41"
+      url: "https://store-images.s-microsoft.com/image/apps.48780.14213993284764627.dd1dd217-da7b-45f7-8714-1911020850f2.0c2ee24f-26e2-4b3e-928c-843ebf745b1e"
+    - purpose: "Logo"
+      width: 71
+      height: 71
+      url: "https://store-images.s-microsoft.com/image/apps.32015.14213993284764627.0c57ddd7-3bc4-445e-add8-58e85bb328e2.5970ddb6-f2fb-4f92-9449-c7eeebd9f5ec"
+    - purpose: "Screenshot"
+      width: 2240
+      height: 1295
+      url: "https://store-images.s-microsoft.com/image/apps.31203.14213993284764627.0c57ddd7-3bc4-445e-add8-58e85bb328e2.df5bb435-f9ae-4f89-839b-1b07885d166c"
+    - purpose: "Screenshot"
+      width: 2240
+      height: 1295
+      url: "https://store-images.s-microsoft.com/image/apps.61792.14213993284764627.0c57ddd7-3bc4-445e-add8-58e85bb328e2.a7f767e3-7455-4ff4-83e4-fe76a9be71b5"
 
 - productId: "9NHQ1CDF9KGD"
   slug: "airpen"
